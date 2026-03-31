@@ -30,7 +30,7 @@ jobs:
           echo "Parsed freeze flag: $FREEZE"
           echo "freeze=$FREEZE" >> "$GITHUB_OUTPUT"
 
-      - name: Block merge if freeze active
+      - name: Block merge if freeze Active
         if: ${{ steps.freeze.outputs.freeze == 'true' }}
         run: |
           REASON=$(jq -r '.reason' freeze.json)
